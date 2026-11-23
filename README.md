@@ -33,6 +33,7 @@ Claude Code 채팅창에서:
 
 - `arch-diagram`: 시스템·배포 아키텍처 구조도를 한 장짜리 HTML(SVG)로 그린다
 - `notion-doc`: 도구·서비스·글을 조사해 노션 정리 문서를 정해진 양식으로 만든다
+- `guide-doc`: 도구·서비스의 소개·설치 가이드 문서(Confluence·md)를 정해진 양식으로 쓴다
 
 ## 작업 규칙
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="내 앱과 팀원이 OpenAI 형식 요청에 가상 키를 붙여 LiteLLM(포트 4000)으로 보낸다. LiteLLM은 요청을 OpenAI, Anthropic, 내 PC의 LM Studio 중 알맞은 곳으로 보내고, 사용량과 비용을 기록하며 키별 예산을 지킨다.">
+<style>
+  svg { font-family: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  .bg { fill: #f6f7f9; }
+  .box { fill: #ffffff; stroke: #9aa4b2; stroke-width: 1.2; }
+  .core { fill: #eef2f8; stroke: #1c2330; stroke-width: 1.4; }
+  .note { fill: #ffffff; stroke: #9aa4b2; stroke-width: 1.2; }
+  text { fill: #1c2330; text-anchor: middle; }
+  .t { font-size: 22px; font-weight: 600; }
+  .big { font-size: 34px; font-weight: 600; fill: #1f62b5; }
+  .port { font-size: 20px; fill: #5d6878; }
+  .sub { font-size: 15px; fill: #5d6878; }
+  .lab { font-size: 17px; fill: #1f62b5; }
+  .nt { font-size: 18px; }
+  .ln { fill: none; stroke: #1f62b5; stroke-width: 2; }
+  .ln.g { stroke: #9aa4b2; stroke-width: 1.5; }
+  .head { fill: #1f62b5; }
+  .head.g { fill: #9aa4b2; }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head g" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="bg" width="960" height="400"/>
+
+<!-- 왼쪽: 부르는 쪽 -->
+<rect class="box" x="20" y="140" width="200" height="100" rx="6"/>
+<text class="t" x="120" y="198">내 앱 / 팀원</text>
+
+<!-- 요청 -->
+<polyline class="ln" points="220,190 376,190" marker-end="url(#a)"/>
+<text class="lab" x="298" y="176">OpenAI 형식</text>
+<text class="lab" x="298" y="214">가상 키</text>
+
+<!-- 가운데: LiteLLM -->
+<rect class="core" x="380" y="100" width="240" height="180" rx="10"/>
+<text class="big" x="500" y="190">LiteLLM</text>
+<text class="port" x="500" y="222">:4000</text>
+
+<!-- 오른쪽: 제공처 -->
+<polyline class="ln" points="620,190 680,190 680,85 736,85" marker-end="url(#a)"/>
+<polyline class="ln" points="680,190 736,190" marker-end="url(#a)"/>
+<polyline class="ln" points="680,190 680,295 736,295" marker-end="url(#a)"/>
+<rect class="box" x="740" y="50" width="200" height="70" rx="6"/>
+<text class="t" x="840" y="93">OpenAI</text>
+<rect class="box" x="740" y="155" width="200" height="70" rx="6"/>
+<text class="t" x="840" y="198">Anthropic</text>
+<rect class="box" x="740" y="260" width="200" height="70" rx="6"/>
+<text class="t" x="840" y="293">LM Studio</text>
+<text class="sub" x="840" y="316">내 PC</text>
+
+<!-- 아래: LiteLLM이 하는 일 -->
+<polyline class="ln g" points="500,280 500,316" marker-end="url(#g)"/>
+<rect class="note" x="340" y="320" width="320" height="60" rx="6"/>
+<text class="nt" x="500" y="357">사용량·비용 기록 · 키별 예산</text>
+</svg>
