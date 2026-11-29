@@ -1,0 +1,281 @@
+/*
+ Creamyee — 카카오톡 iOS 사용자 테마
+
+ 적록 색약에서도 안 읽은 숫자가 잘 보이도록, 색 차이가 아니라 밝기 차이로 구분한다.
+ 채팅방 배경은 사진 없이 크림 단색이고, 안 읽은 숫자와 보내기 버튼만 진한 브라운 한 가지를 쓴다.
+ 대비(WCAG): 안 읽은 숫자 / 채팅방 배경 7.3:1, 보낸 말풍선 글자 9.6:1, 받은 말풍선 글자 12.8:1
+
+ 이미지는 tools/build.py 가 만든다. 색을 바꾸면 build.py 위쪽 팔레트도 같이 바꾼다.
+ */
+
+/*
+ Manifest
+ */
+
+ManifestStyle
+{
+    -kakaotalk-theme-name: 'Creamyee';
+    -kakaotalk-theme-version: 'yeseonghan';    /* 테마 목록에서 이름 아래에 보이는 칸. 버전 대신 제작자 이름 */
+    -kakaotalk-theme-url: 'https://ddoryeot-cream-theme.vercel.app';
+    -kakaotalk-author-name: 'yeseonghan';
+    -kakaotalk-theme-id: 'com.kakao.talk.theme.ddoryeotcream';
+}
+
+
+/*
+ TabBar Style
+ */
+
+TabBarStyle-Main
+{
+    background-color: #FBF7F1;
+    -background-sidebar-color: #FBF7F1;
+
+    /* 친구탭 */
+    -ios-friends-normal-icon-image: 'maintabIcoFriends.png';
+    -ios-friends-selected-icon-image: 'maintabIcoFriendsSelected.png';
+    /* 채팅탭 */
+    -ios-chats-normal-icon-image: 'maintabIcoChats.png';
+    -ios-chats-selected-icon-image: 'maintabIcoChatsSelected.png';
+    /* 지금 */
+    -ios-now-normal-icon-image: 'maintabIcoNow.png';
+    -ios-now-selected-icon-image: 'maintabIcoNowSelected.png';
+    /* 로컬탭 */
+    -ios-local-normal-icon-image: 'maintabIcoLocal.png';
+    -ios-local-selected-icon-image: 'maintabIcoLocalSelected.png';
+    /* 만화탭 (일본) */
+    -ios-piccoma-normal-icon-image: 'maintabIcoPiccoma.png';
+    -ios-piccoma-selected-icon-image: 'maintabIcoPiccomaSelected.png';
+    /* 쇼핑탭 */
+    -ios-shopping-normal-icon-image: 'maintabIcoShopping.png';
+    -ios-shopping-selected-icon-image: 'maintabIcoShoppingSelected.png';
+    /* 콜탭 */
+    -ios-call-normal-icon-image: 'maintabIcoCall.png';
+    -ios-call-selected-icon-image: 'maintabIcoCallSelected.png';
+    /* 더보기탭 */
+    -ios-more-normal-icon-image: 'maintabIcoMore.png';
+    -ios-more-selected-icon-image: 'maintabIcoMoreSelected.png';
+
+    /* 오픈채팅탭 (하위호환) */
+    -ios-openchats-normal-icon-image: 'maintabIcoNow.png';
+    -ios-openchats-selected-icon-image: 'maintabIcoNowSelected.png';
+}
+
+
+/*
+ MainView Style
+ */
+
+HeaderStyle-Main
+{
+    -ios-text-color: #3A2E26;
+
+    -ios-tab-text-color: #8C7E71;
+    -ios-tab-highlighted-text-color: #3A2E26;
+}
+
+MainViewStyle-Primary
+{
+    background-color: #FBF7F1;
+
+    /* 리스트 이름. 카카오톡은 같은 값을 헤더 아이콘, 통화 버튼의 원,
+       더보기탭 타일 배경(알파 6%)에도 쓴다. 따로 나눌 수 없다. */
+    -ios-text-color: #3A2E26;
+    -ios-highlighted-text-color: #6E5F53;
+
+    -ios-description-text-color: #6E5F53;               /* 상태메시지 */
+    -ios-description-highlighted-text-color: #8C7E71;
+
+    -ios-paragraph-text-color: #6E5F53;                 /* 라스트메시지, 목록 날짜 */
+    -ios-paragraph-highlighted-text-color: #8C7E71;
+
+    -ios-normal-background-color: #FBF7F1;
+    -ios-normal-background-alpha: 0.0;
+
+    -ios-selected-background-color: #3A2E26;
+    -ios-selected-background-alpha: 0.05;
+}
+
+MainViewStyle-Secondary
+{
+    background-color: #FBF7F1;
+}
+
+SectionTitleStyle-Main
+{
+    border-color: #3A2E26;
+    border-alpha: 0.08;
+
+    -ios-text-color: #6E5F53;
+    -ios-text-alpha: 1.0;
+}
+
+
+/*
+ Feature Style
+ */
+
+FeatureStyle-Primary
+{
+    -ios-text-color: #6E5F53;
+}
+
+ButtonStyle-Main
+{
+    background-color: #EFE5D7;
+    -ios-highlighted-background-color: #E8DCCB;
+    -ios-selected-background-color: #3A2E26;
+}
+
+
+/*
+ DefaultProfile Style
+ */
+
+DefaultProfileStyle
+{
+    -ios-profile-images: 'profileImg01.png';
+}
+
+
+/*
+ ChatRoom Style
+ */
+
+BackgroundStyle-ChatRoom
+{
+    /* 사진을 깔지 않는다. 시간 글자색은 테마로 못 바꾸므로 배경을 단색으로 둬서 읽히게 한다. */
+    background-color: #F6EFE4;
+    -ios-background-image: 'chatroomBgImage.png';
+}
+
+InputBarStyle-Chat
+{
+    /* iOS 26 이상은 이 값을 꼭 지정해야 입력창 글씨와 버튼이 보인다 (가이드 26.6.0 안내) */
+    background-color: #FFFCF7;
+
+    /* 보내기 버튼 */
+    -ios-send-normal-background-color: #7A3E12;
+    -ios-send-normal-foreground-color: #FFF8EE;
+
+    -ios-send-highlighted-background-color: #5C2E0D;
+    -ios-send-highlighted-foreground-color: #E8D5BE;
+
+    /* 인풋바 좌측 메뉴 아이콘 */
+    -ios-button-normal-foreground-color: #6E5F53;
+    -ios-button-highlighted-foreground-color: #3A2E26;
+
+    -ios-button-text-color: #3A2E26;
+    -ios-button-normal-background-color: #3A2E26;
+    -ios-button-normal-background-alpha: 0.05;
+}
+
+
+/*
+ Message Style
+ */
+
+MessageCellStyle-Send
+{
+    /* 말풍선 33x33pt, 모서리 16 (첫 말풍선의 말꼬리 쪽만 8). 오른쪽 4pt 는 기본 말꼬리 자리라 비워 둔다.
+       뒤의 두 값은 늘어나는 기준점(x, y)이다. */
+    -ios-background-image: 'chatroomBubbleSend01.png' 16px 16px;
+    -ios-selected-background-image: 'chatroomBubbleSend01Selected.png' 16px 16px;
+    -ios-group-background-image: 'chatroomBubbleSend02.png' 16px 16px;
+    -ios-group-selected-background-image: 'chatroomBubbleSend02Selected.png' 16px 16px;
+    -ios-title-edgeinsets: 10px 12px 7px 16px;  /* top, left, bottom, right */
+    -ios-group-title-edgeinsets: 10px 12px 7px 16px;
+
+    -ios-text-color: #3A2A1F;
+    -ios-selected-text-color: #3A2A1F;
+    -ios-unread-text-color: #7A3E12;
+}
+
+MessageCellStyle-Receive
+{
+    /* 왼쪽 4pt 를 비워 두므로 기준점 x 는 4 + 16 = 20 */
+    -ios-background-image: 'chatroomBubbleReceive01.png' 20px 16px;
+    -ios-selected-background-image: 'chatroomBubbleReceive01Selected.png' 20px 16px;
+    -ios-group-background-image: 'chatroomBubbleReceive02.png' 20px 16px;
+    -ios-group-selected-background-image: 'chatroomBubbleReceive02Selected.png' 20px 16px;
+    -ios-title-edgeinsets: 10px 16px 7px 12px;  /* top, left, bottom, right */
+    -ios-group-title-edgeinsets: 10px 16px 7px 12px;
+
+    -ios-text-color: #3A2E26;
+    -ios-selected-text-color: #3A2E26;
+    -ios-unread-text-color: #7A3E12;
+}
+
+
+/*
+ Passcode Style
+ */
+
+BackgroundStyle-Passcode
+{
+    background-color: #F6EFE4;
+}
+
+LabelStyle-PasscodeTitle
+{
+    -ios-text-color: #3A2E26;
+}
+
+PasscodeStyle
+{
+    -ios-keypad-background-color: #FFFCF7;
+    -ios-keypad-text-normal-color: #3A2E26;
+}
+
+
+/*
+ Message Notification Bar Style
+ */
+
+BackgroundStyle-MessageNotificationBar
+{
+    background-color: #EFE5D7;
+}
+
+LabelStyle-MessageNotificationBarName
+{
+    -ios-text-color: #3A2E26;
+}
+
+LabelStyle-MessageNotificationBarMessage
+{
+    -ios-text-color: #6E5F53;
+}
+
+
+/*
+ Direct Share
+ */
+
+BackgroundStyle-DirectShareBar
+{
+    background-color: #FFFCF7;
+}
+
+LabelStyle-DirectShareBarName
+{
+    -ios-text-color: #3A2E26;
+}
+
+LabelStyle-DirectShareBarMessage
+{
+    -ios-text-color: #6E5F53;
+}
+
+
+/*
+ BottomBanner Style — 탭 위 배너. 가이드가 어두운 색을 권장한다.
+ */
+
+BottomBannerStyle {
+    background-color: #3A2E26;
+}
+
+BottomBannerStyle-Light {
+    background-color: #3A2E26;
+}

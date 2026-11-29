@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creamyee · 카카오톡 테마</title>
+<meta name="description" content="안 읽은 숫자가 또렷하게 보이는 크림색 카카오톡 테마 (아이폰·안드로이드)">
+<meta name="theme-color" content="#F6EFE4">
+<meta property="og:title" content="Creamyee · 카카오톡 테마">
+<meta property="og:description" content="안 읽은 숫자가 또렷하게 보이는 크림색 카카오톡 테마 (아이폰·안드로이드)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 162 162'><rect width='162' height='162' rx='36' fill='%23F6EFE4'/><rect x='26' y='38' width='80' height='36' rx='18' fill='%23FFFCF7' stroke='%23EADFCF' stroke-width='2'/><rect x='56' y='88' width='80' height='36' rx='18' fill='%23E8D5BE'/><circle cx='43' cy='112' r='6' fill='%237A3E12'/></svg>">
+<style>
+  :root{
+    --bg:#F6EFE4; --card:#FFFCF7; --line:#EADFCF; --ink:#3A2E26; --muted:#6E5F53;
+    --latte:#E8D5BE; --point:#7A3E12; --point-ink:#FFF8EE;
+  }
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%;
+    padding:max(24px,env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap{ max-width:480px; margin:0 auto; }
+  header{ text-align:center; padding:8px 0 24px; }
+  .thumb{ width:84px; height:84px; border-radius:24px; display:block; margin:0 auto 14px; }
+  h1{ font-size:22px; line-height:1.35; margin:0 0 4px; }
+  .sub{ color:var(--muted); font-size:13px; margin:0; }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    padding:20px; margin-bottom:14px;
+  }
+  h2{ font-size:15px; margin:0 0 12px; }
+  .num{
+    display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%;
+    background:var(--latte); font-size:12px; font-weight:700; margin-right:8px; vertical-align:-3px;
+  }
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:15px; border:0; border-radius:999px;
+    background:var(--point); color:var(--point-ink);
+    font:inherit; font-weight:700; font-size:16px; text-decoration:none; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{ background:#5C2E0D; }
+  .note{
+    margin:12px 0 0; padding:12px 14px; border-radius:16px; background:var(--bg);
+    font-size:14px; color:var(--ink);
+  }
+  .note:empty{ display:none; }
+  .note span{ display:block; color:var(--muted); font-size:13px; margin-top:4px; }
+  ol{ margin:0; padding-left:20px; }
+  li{ margin-bottom:8px; }
+  li:last-child{ margin-bottom:0; }
+  .kbd{
+    display:inline-block; padding:0 8px; border-radius:999px;
+    background:var(--bg); border:1px solid var(--line); font-size:13px; font-weight:600;
+  }
+  details{ border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
+  .card > details:first-child{ border-top:0; padding-top:0; margin-top:0; }
+  summary{ cursor:pointer; font-size:14px; font-weight:600; color:var(--muted); }
+  details p{ font-size:14px; color:var(--muted); margin:8px 0 0; }
+  footer{ text-align:center; font-size:12px; color:var(--muted); padding-top:6px; }
+  .os{ margin:20px 4px 8px; font-size:13px; font-weight:700; color:var(--muted); }
+  .hint{ font-size:13px; color:var(--muted); margin:10px 2px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg class="thumb" viewBox="0 0 162 162" aria-hidden="true">
+      <rect width="162" height="162" fill="#F6EFE4"/>
+      <rect x="27" y="39" width="78" height="34" rx="17" fill="#FFFCF7" stroke="#EADFCF" stroke-width="2"/>
+      <rect x="56" y="88" width="80" height="36" rx="18" fill="#E8D5BE"/>
+      <circle cx="43" cy="112" r="6" fill="#7A3E12"/>
+    </svg>
+    <h1>Creamyee</h1>
+    <p class="sub">카카오톡 테마 · yeseonghan</p>
+  </header>
+
+  <div id="ios-flow">
+  <p class="os">아이폰</p>
+  <div class="card">
+    <h2><span class="num">1</span><span id="step1">테마 받기</span></h2>
+    <!-- download 속성을 붙이면 파일 앱에 저장돼 카카오톡이 받지 못한다. 평범한 링크여야 한다. -->
+    <a id="get" class="btn" href="download/creamyee.ktheme">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path id="ico" d="M12 4v11M7 11l5 5 5-5M5 20h14"/>
+      </svg>
+      <span id="get-label">테마 받기</span>
+    </a>
+    <p id="status" class="note"></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span>목록에서 고르기</h2>
+    <ol>
+      <li><span class="kbd">테마 다운로드 완료</span> 창에서 <span class="kbd">테마 목록보기</span>를 누릅니다.</li>
+      <li>목록에서 <b>Creamyee</b>를 고릅니다.</li>
+      <li>카카오톡을 껐다 켜면 적용됩니다.</li>
+    </ol>
+  </div>
+  </div><!-- /ios-flow -->
+
+  <div id="android-flow">
+  <p class="os">안드로이드</p>
+  <div class="card">
+    <h2><span class="num">1</span>테마 앱 받기</h2>
+    <a class="btn" href="download/creamyee.apk">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>
+      </svg>
+      <span>안드로이드 테마 받기 (APK)</span>
+    </a>
+    <p class="hint">안드로이드 테마는 작은 앱 형태입니다. 받을 때 경고가 뜰 수 있는데,
+       이 페이지에서 받은 파일이 맞으면 <b>다운로드</b>를 누르세요. 카카오톡 안에서 안 받아지면 크롬 같은 브라우저로 이 페이지를 열어 주세요.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span>설치하고 적용하기</h2>
+    <ol>
+      <li>받은 <b>creamyee.apk</b>를 열고 <span class="kbd">설치</span>를 누릅니다.
+          막히면 그 브라우저에 <b>출처를 알 수 없는 앱 설치</b>를 허용해 주세요.</li>
+      <li>설치된 <b>Creamyee</b> 앱을 열고 <span class="kbd">테마 적용하기</span>를 누릅니다.</li>
+      <li>카카오톡 테마 설정에서 <b>Creamyee</b>를 골라 적용합니다.</li>
+    </ol>
+    <p class="hint">실행화면(KakaoTalk 글자 화면)은 카카오 안내에 따라 안드로이드 11 이하에서만 바뀝니다.
+       나머지는 모든 버전에 적용됩니다.</p>
+  </div>
+  </div><!-- /android-flow -->
+
+  <div class="card">
+    <details>
+      <summary>채팅방에 아직 사진 배경이 보여요</summary>
+      <p>채팅방마다 배경 사진을 따로 정해 두었다면 그 설정이 남아 있을 수 있습니다.
+         그 채팅방의 배경화면 설정에서 사진을 해제해 주세요.</p>
+    </details>
+    <details>
+      <summary>글자를 더 작게 하고 싶어요</summary>
+      <p>글자 크기는 테마로 바꿀 수 없습니다. 카카오톡 설정의 글자 크기 항목에서 줄여 주세요.</p>
+    </details>
+    <details>
+      <summary>안내창이 안 뜨고 파일만 저장돼요 (아이폰)</summary>
+      <p>사파리에서 누르면 파일 앱에 저장만 됩니다. 이 페이지 주소를 카카오톡 <b>나에게</b>로 보낸 뒤,
+         카카오톡 안에서 그 링크를 눌러 주세요.</p>
+    </details>
+    <details>
+      <summary>원래대로 되돌리려면</summary>
+      <p>카카오톡 <span class="kbd">더보기</span> → <span class="kbd">설정</span> → <span class="kbd">테마</span>에서
+         <b>기본 테마</b>를 고르면 됩니다.</p>
+    </details>
+  </div>
+
+  <footer>카카오톡은 주식회사 카카오의 상표이며, 이 테마는 카카오와 관계없는 개인 제작물입니다.</footer>
+</div>
+
+<script>
+(function () {
+  var status = document.getElementById('status');
+  var ua = navigator.userAgent;
+
+  // 기기에 맞는 안내만 보인다. 컴퓨터에서는 둘 다 보인다.
+  // iPadOS 사파리는 자신을 Macintosh 로 알리므로 터치 지원 여부로 가른다.
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  document.getElementById('ios-flow').hidden = isAndroid;
+  document.getElementById('android-flow').hidden = isIOS;
+  if (isAndroid) return;
+
+  // 「테마 다운로드 완료」 창은 카카오톡 안의 브라우저에서만 뜬다. 그 안이면 링크를 그대로 둔다.
+  if (/KAKAOTALK/i.test(ua)) return;
+
+  // 밖에서는 눌러도 파일만 저장된다. 버튼을 '링크 보내기'로 바꿔 카카오톡 나에게로 보내게 한다.
+  var PAGE = location.href.split(/[?#]/)[0];
+  document.getElementById('step1').textContent = '카카오톡으로 링크 보내기';
+  document.getElementById('get-label').textContent = '카카오톡 나에게로 보내기';
+  document.getElementById('ico').setAttribute('d', 'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M8 7l4-4 4 4');
+  status.innerHTML = '<b>이 브라우저에서는 테마가 적용되지 않습니다.</b>' +
+    '<span>버튼을 눌러 이 페이지 링크를 카카오톡 나에게로 보낸 뒤, 카카오톡 안에서 그 링크를 누르세요.</span>';
+
+  document.getElementById('get').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (navigator.share) {
+      navigator.share({ title: 'Creamyee · 카카오톡 테마', url: PAGE }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(PAGE).then(function () {
+        status.innerHTML = '<b>링크를 복사했습니다.</b><span>카카오톡 나에게에 붙여 넣고, 도착한 링크를 누르세요.</span>';
+      }, function () {
+        status.innerHTML = '<b>복사하지 못했습니다.</b><span>주소창의 링크를 카카오톡 나에게로 보내 주세요.</span>';
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
