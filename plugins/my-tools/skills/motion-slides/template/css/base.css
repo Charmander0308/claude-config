@@ -1,0 +1,39 @@
+/* 런타임이 쓰는 기본 배치와 조작 UI. 고치지 않는다. 색·서체·글자 크기는 theme.css 에서 정한다. */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body.idle { cursor: none; }
+#wrap { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#stage { position: relative; overflow: hidden; -webkit-font-smoothing: antialiased; word-break: keep-all; font-kerning: normal; }
+.deck-bg, .deck-layer, .slide { position: absolute; inset: 0; }
+.slide { overflow: hidden; }
+.a { position: absolute; }
+.full { position: absolute; inset: 0; }
+
+/* 화면 위 조작 UI */
+.deck-hud { position: fixed; right: 18px; bottom: 14px; font: 600 13px/1 system-ui, sans-serif; color: rgba(255,255,255,.55); background: rgba(0,0,0,.35);
+            padding: 7px 10px; border-radius: 8px; pointer-events: none; opacity: 1; z-index: 20; }
+body.idle .deck-hud { opacity: 0; }
+.deck-blank { position: fixed; inset: 0; background: #000; z-index: 30; }
+.deck-help { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(17,18,20,.92); color: #eee; z-index: 40;
+             font: 500 17px/1.9 system-ui, sans-serif; padding: 16px 26px; border-radius: 14px; }
+.deck-overview { position: fixed; inset: 0; background: rgba(12,12,14,.96); z-index: 50; display: flex; gap: 28px; padding: 40px; overflow: auto; color: #ddd; font-family: system-ui, sans-serif; }
+.deck-overview .col { min-width: 230px; display: flex; flex-direction: column; gap: 4px; }
+.deck-overview .chap { font-weight: 800; font-size: 18px; color: #fff; margin-bottom: 8px; position: sticky; top: 0; }
+.deck-overview a { font-size: 14px; cursor: pointer; padding: 3px 6px; border-radius: 6px; color: #bbb; }
+.deck-overview a:hover { background: #3a3d44; color: #fff; }
+.deck-overview a.on { background: #fff; color: #111; }
+.deck-overview a b { display: inline-block; width: 34px; color: #777; }
+
+/* 발표자 화면 */
+body.presenter { background: #0e0f11; color: #e8e8e8; overflow: auto; font-family: system-ui, sans-serif; }
+.pv { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; padding: 20px; height: calc(100vh - 40px); }
+.pv-cur, .pv-next { position: relative; overflow: hidden; border-radius: 10px; background: #000; }
+.pv-cur iframe, .pv-next iframe { border: 0; position: absolute; left: 0; top: 0; pointer-events: none; }
+.pv-right { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.pv-info { display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; }
+.pv-clock { font-variant-numeric: tabular-nums; color: #ffb35c; }
+.pv-notes { flex: 1; overflow: auto; background: #17191c; border-radius: 10px; padding: 16px 20px; font-size: 21px; line-height: 1.6; }
+.pv-notes h3 { margin: 0 0 10px; font-size: 18px; color: #9db0ff; }
+.pv-notes p { margin: 0 0 10px; }
+.pv-ctl { display: flex; gap: 10px; }
+.pv-ctl button { flex: 1; font: 700 16px system-ui, sans-serif; padding: 12px; border-radius: 8px; border: 0; background: #3a3d44; color: #fff; cursor: pointer; }
+.pv-ctl button:last-child { background: #26282c; flex: .6; }

@@ -1,0 +1,95 @@
+/* 이 덱의 색·서체·글자 크기. 콘셉트 「밝은 작업 장면」(deck/concept.md).
+ * 변수 이름(--human, --agent, --fg, --fg2, --line, --card …)은 공용 부품이 쓰므로 이름은 바꾸지 않는다.
+ * 바탕 이름과 바탕색은 js/theme.js 에 등록되어 있다. 바탕을 더하면 아래에 .theme-<이름> 묶음도 더한다. */
+:root {
+  /* 바탕색(js/theme.js 와 같은 값) */
+  --paper: #F7F5F0;      /* 기본 바탕: 따뜻한 흰색 */
+  --white: #FFFFFF;      /* 실물(문서·캡처·밝은 터미널)을 크게 보이는 화면 */
+  --sky:   #E4EDFF;      /* 하늘색 면: 장 표지(홀수 장)·질문·장면 */
+  --peach: #FFE9DD;      /* 살구색 면: 장 표지(짝수 장)·문제가 생긴 장면 */
+  --mint:  #DDF4E8;      /* 민트 면: 실습 전용 */
+  --ink:   #171B24;      /* 어두운 바탕: 터미널 전면·분위기 전환(덱 전체 15% 이하) */
+  --black: #0E1117;      /* 영상 슬라이드 */
+
+  /* 뜻이 있는 색. 면·선·표식에 쓴다. 글자에는 .t-human/.t-agent/.t-ok/.t-warn 을 쓴다 */
+  --human: #2F5BEA;      /* 사람이 정하는 것(목표·기준·판단·승인). 둥근 네모 */
+  --agent: #F25C2A;      /* AI 에이전트가 하는 것(실행·조사·작성·검토). 원 */
+  --ok:    #16A066;      /* 통과. 체크 표식과 함께 */
+  --warn:  #E0364C;      /* 실패·차단. 가위표 표식과 함께 */
+  --human-soft: #DCE6FF; /* 사람 쪽 채운 카드(paper·white 바탕에서만) */
+  --agent-soft: #FFE3D4; /* 에이전트 쪽 채운 카드(paper·white 바탕에서만) */
+  --mark:  #FFDF6E;      /* 형광펜(강조 단계) */
+  --practice: #0F7A5A;   /* 실습 표지(K.practice). 흰 글자 대비 5.3 */
+
+  /* 모양 */
+  --r-s: 14px; --r-m: 24px; --r-l: 36px; --r-xl: 48px;
+  --shadow-1: 0 1px 2px rgba(26,29,36,.05), 0 10px 28px rgba(26,29,36,.07);
+  --shadow-2: 0 2px 6px rgba(26,29,36,.05), 0 24px 60px rgba(26,29,36,.11);
+  --shadow-3: 0 6px 16px rgba(26,29,36,.06), 0 40px 90px rgba(26,29,36,.16);
+
+  /* 터미널·코드 카드 */
+  --code-bg: #171B24;
+  --code-fg: #E9EBF0;
+  --code-dim: #8E96A6;
+  --code-human: #93ABFF;  /* 사람이 친 줄의 > $ 표시 */
+  --code-agent: #FF9068;  /* 에이전트 동작 줄의 ● 표시 */
+  --code-dot: rgba(255,255,255,.22);
+
+  /* 서체. 제목·본문·숫자는 Pretendard, 코드·파일 이름·명령은 JetBrains Mono. 세리프는 쓰지 않는다 */
+  --sans: "Pretendard", system-ui, sans-serif;
+  --serif: "Pretendard", system-ui, sans-serif;   /* .serif 를 써도 산세리프로 나온다(이 덱은 세리프를 쓰지 않는다) */
+  --mono: "JetBrains Mono", "Pretendard", monospace;
+
+  /* 아래 세 값은 출발값 부품과의 호환용 */
+  --dim: rgba(26,29,36,.62);
+  --faint: rgba(26,29,36,.10);
+}
+#stage { color: #1A1D24; font-family: var(--sans); }
+
+/* ───── 바탕마다 글자색 묶음 ─────
+ * --fg 본문 글자, --fg2 보조 글자, --fg3 글자가 아닌 표식(점선·눈금), --line 구분선, --card 바탕 위의 면,
+ * --bubble 대화창의 AI 말풍선, --human-text/--agent-text/--ok-text/--warn-text 색 글자 */
+.theme-paper, .theme-white, .theme-sky, .theme-peach, .theme-mint {
+  --fg: #1A1D24; --fg2: #555B6A; --fg3: #A3A8B3; --line: rgba(26,29,36,.10);
+  --card: #FFFFFF; --bubble: #F2F0EB;
+  --human-text: #2850D8; --agent-text: #AD3D12; --ok-text: #0C6E45; --warn-text: #B92F25;
+  color: #1A1D24;
+}
+.theme-white { --card: #F4F2EE; --bubble: #FFFFFF; }   /* 흰 바탕에서는 카드가 바탕과 같은 색이 되지 않게 한다 */
+.theme-sky   { --bubble: #EEF3FF; }
+.theme-peach { --bubble: #FFF3EC; }
+.theme-mint  { --bubble: #EEF9F3; }
+.theme-ink, .theme-black {
+  --fg: #F2F3F5; --fg2: #A6ADBB; --fg3: #5C6475; --line: rgba(242,243,245,.14);
+  --card: #232937; --bubble: #2C3343;
+  --human-text: #86A2FF; --agent-text: #FF8F66; --ok-text: #4FD39A; --warn-text: #FF7A8A;
+  --mark: rgba(255,214,90,.30);
+  --shadow-1: 0 10px 28px rgba(0,0,0,.30); --shadow-2: 0 24px 60px rgba(0,0,0,.40); --shadow-3: 0 40px 90px rgba(0,0,0,.50);
+  color: #F2F3F5;
+}
+.theme-black { --card: #1B202B; }
+
+/* ───── 글자 ─────
+ * 크기 단계: 320(숫자) / 200(한 문장) / 150(표지 제목) / 96 / 80(슬라이드 제목) / 56 / 44(큰 본문) / 32(본문) / 26(작은 글자, 최소 22) */
+.hd { font-weight: 800; letter-spacing: -0.045em; line-height: 1.16; }
+.hd b, .hd em { font-style: normal; }
+.t-human { color: var(--human-text, var(--human)); }
+.t-agent { color: var(--agent-text, var(--agent)); }
+.t-ok { color: var(--ok-text, var(--ok)); }
+.t-warn { color: var(--warn-text, var(--warn)); }
+.t-dim { color: var(--fg2); }
+.lead { font-size: 44px; font-weight: 600; line-height: 1.42; letter-spacing: -0.03em; }
+.body { font-size: 32px; font-weight: 500; line-height: 1.55; letter-spacing: -0.02em; color: var(--fg2); }
+.kick { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg2); }
+.src { position: absolute; left: 120px; bottom: 54px; font-size: 24px; font-weight: 500; color: var(--fg2); letter-spacing: -0.01em; }  /* 이 덱은 쓰지 않는다 */
+.serif { font-family: var(--serif); }
+.mono { font-family: var(--mono); letter-spacing: 0; font-variant-ligatures: none; }   /* 합자를 끈다: 터미널 글자를 실제 출력 그대로(===, &&, ->) */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* ───── 면 ───── 테두리 상자 대신 채운 면·둥근 모서리·부드러운 그림자로 구조를 만든다 */
+.card { background: var(--card); border-radius: 28px; box-shadow: var(--shadow-1); }
+.card.lift, .lift { box-shadow: var(--shadow-2); }
+.card.flat, .flat { box-shadow: none; }
+.pill { display: inline-block; padding: .3em .85em; border-radius: 999px; font-weight: 700; letter-spacing: -0.02em; }
+.rule { position: absolute; height: 2px; background: var(--line); border-radius: 2px; }
+.ico { display: inline-block; vertical-align: -0.14em; }
