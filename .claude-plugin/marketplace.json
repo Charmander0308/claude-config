@@ -3,6 +3,8 @@
   "owner": { "name": "Charmander0308" },
   "description": "개인 Claude Code 플러그인",
   "plugins": [
-    { "name": "my-tools", "source": "./plugins/my-tools", "description": "개인 스킬 모음" }
+    { "name": "my-tools", "source": "./plugins/my-tools", "description": "개인 스킬 모음" },
+    { "name": "ponytail", "source": { "source": "github", "repo": "DietrichGebert/ponytail" } },
+    { "name": "serena", "source": { "source": "git-subdir", "url": "https://github.com/anthropics/claude-plugins-official", "path": "external_plugins/serena" } }
   ]
 }
