@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1000 390" width="1000" height="390" role="img" aria-label="내 앱이 claude -p 명령에 질문과 옵션을 넣어 실행하면, claude -p가 구독 계정 로그인으로 Claude 모델에 질문하고 받은 답을 JSON으로 출력한 뒤 종료한다.">
+<style>
+  svg { font-family: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  .bg { fill: #f6f7f9; }
+  .card { fill: #ffffff; stroke: #9aa4b2; stroke-width: 1.2; }
+  .code { fill: #f1f4f8; }
+  .core { fill: #eef2f8; stroke: #1c2330; stroke-width: 1.4; }
+  text { fill: #1c2330; }
+  .h { font-size: 22px; font-weight: 600; }
+  .sub { font-size: 15px; fill: #5d6878; }
+  .m { font-family: Consolas, "D2Coding", Menlo, monospace; font-size: 14px; white-space: pre; }
+  .hl { fill: #1f62b5; font-weight: 600; }
+  .dim { fill: #5d6878; }
+  .c { text-anchor: middle; }
+  .big { font-size: 30px; font-weight: 600; fill: #1f62b5; }
+  .lab { font-size: 16px; fill: #1f62b5; }
+  .t { font-size: 20px; font-weight: 600; }
+  .ln { fill: none; stroke: #1f62b5; stroke-width: 2; }
+  .head { fill: #1f62b5; }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="bg" width="1000" height="390"/>
+
+<!-- 요청 -->
+<rect class="card" x="20" y="30" width="360" height="300" rx="8"/>
+<text class="h" x="40" y="66">요청</text>
+<text class="sub" x="40" y="92">내 앱이 실행하는 명령</text>
+<rect class="code" x="34" y="110" width="332" height="200" rx="6"/>
+<text class="m" x="46" y="144">claude -p <tspan class="hl">"사과의 색과 칼로리를 알려 줘"</tspan></text>
+<text class="m" x="46" y="174">  --output-format json</text>
+<text class="m" x="46" y="204">  --json-schema <tspan class="hl">'&lt;답 형식&gt;'</tspan></text>
+<text class="m" x="46" y="234">  --tools "" …</text>
+<text class="sub" x="46" y="284">질문 · 답 형식 · 옵션을 함께 넘김</text>
+
+<!-- 실행 -->
+<polyline class="ln" points="380,150 446,150" marker-end="url(#a)"/>
+<text class="lab c" x="413" y="138">실행</text>
+
+<!-- claude -p -->
+<rect class="core" x="450" y="100" width="170" height="100" rx="10"/>
+<text class="big c" x="535" y="148">claude -p</text>
+<text class="sub c" x="535" y="176">답 출력 후 종료</text>
+
+<!-- Claude 모델 -->
+<polyline class="ln" points="515,200 515,256" marker-end="url(#a)"/>
+<text class="lab" x="505" y="234" text-anchor="end">질문</text>
+<polyline class="ln" points="555,260 555,204" marker-end="url(#a)"/>
+<text class="lab" x="565" y="234">답</text>
+<rect class="card" x="450" y="260" width="170" height="70" rx="6"/>
+<text class="t c" x="535" y="302">Claude 모델</text>
+<text class="sub c" x="535" y="362">구독 계정 로그인으로 호출</text>
+
+<!-- 출력 -->
+<polyline class="ln" points="620,150 686,150" marker-end="url(#a)"/>
+<text class="lab c" x="653" y="138">출력</text>
+
+<!-- 응답 -->
+<rect class="card" x="690" y="30" width="290" height="300" rx="8"/>
+<text class="h" x="710" y="66">응답</text>
+<text class="sub" x="710" y="92">표준 출력으로 받는 JSON</text>
+<rect class="code" x="704" y="110" width="262" height="200" rx="6"/>
+<text class="m" x="716" y="136">{</text>
+<text class="m" x="716" y="158">  "is_error": false,</text>
+<text class="m" x="716" y="180">  "result": "…",</text>
+<text class="m hl" x="716" y="202">  "structured_output": {</text>
+<text class="m hl" x="716" y="224">    "color": "빨간색",</text>
+<text class="m hl" x="716" y="246">    "kcal": 52</text>
+<text class="m hl" x="716" y="268">  }</text>
+<text class="m" x="716" y="290">}</text>
+</svg>
