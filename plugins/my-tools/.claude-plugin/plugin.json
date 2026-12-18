@@ -1,6 +1,6 @@
 {
   "name": "my-tools",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "개인 스킬 모음",
   "author": { "name": "Charmander0308" },
   "dependencies": ["ponytail", "serena"]
